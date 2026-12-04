@@ -15,34 +15,76 @@ function CircleProgress({ percent, color }: { percent: number; color: string }) 
   )
 }
 
-export default function ResultsPage({ navigate, birthData }: { 
+export default function ResultsPage({ navigate, birthData }: {
   navigate: NavigateFn
-  birthData?: { date: string; time: string; city: string; sunSign?: string } 
+  birthData?: { date: string; time: string; city: string; sunSign?: string }
 }) {
-  const userSign = birthData?.sunSign || 'Leo ♌'
-  
+  // 1. ОПРЕДЕЛЯЕМ ДАННЫЕ ЗНАКОВ
   const signDescriptions: Record<string, { desc: string; gradient: string; border: string; planet: any }> = {
-    'Aries ': { desc: 'Bold, energetic, and pioneering. You need spicy, dynamic scents with pepper and cedar.', gradient: 'linear-gradient(135deg, rgba(255,155,33,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(255,155,33,0.3)', planet: PLANETS[0] },
-    'Taurus ♉': { desc: 'You appreciate luxury and deep sensuality. Rich earthy fragrances with rose and vanilla.', gradient: 'linear-gradient(135deg, rgba(232,160,191,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(232,160,191,0.3)', planet: PLANETS[2] },
-    'Gemini ♊': { desc: 'Intellectual, airy, and versatile. Light citrus and fresh florals keep your mind stimulated.', gradient: 'linear-gradient(135deg, rgba(176,184,212,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(176,184,212,0.3)', planet: PLANETS[1] },
-    'Cancer ': { desc: 'Emotionally intuitive and deeply dreamy. You crave ethereal, aquatic scents.', gradient: 'linear-gradient(135deg, rgba(176,184,212,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(176,184,212,0.3)', planet: PLANETS[1] },
-    'Leo ♌': { desc: 'You radiate confidence and warmth. Bold, regal scents with amber and oud.', gradient: 'linear-gradient(135deg, rgba(255,155,33,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(255,155,33,0.3)', planet: PLANETS[0] },
-    'Virgo ': { desc: 'Practical, clean, and elegant. You prefer subtle, sophisticated scents.', gradient: 'linear-gradient(135deg, rgba(200,184,112,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(200,184,112,0.3)', planet: PLANETS[5] },
-    'Libra ♎': { desc: 'Harmonious, romantic, and aesthetic. Balanced floral bouquets.', gradient: 'linear-gradient(135deg, rgba(232,160,191,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(232,160,191,0.3)', planet: PLANETS[2] },
-    'Scorpio ♏': { desc: 'Mysterious, intense, and magnetic. Dark, sensual fragrances.', gradient: 'linear-gradient(135deg, rgba(224,80,64,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(224,80,64,0.3)', planet: PLANETS[3] },
-    'Sagittarius ': { desc: 'Adventurous, optimistic, and free. Exotic, warm, and spicy scents.', gradient: 'linear-gradient(135deg, rgba(212,160,80,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(212,160,80,0.3)', planet: PLANETS[4] },
-    'Capricorn ♑': { desc: 'Ambitious, disciplined, and classic. Timeless, structured fragrances.', gradient: 'linear-gradient(135deg, rgba(200,184,112,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(200,184,112,0.3)', planet: PLANETS[5] },
-    'Aquarius ♒': { desc: 'Innovative, independent, and unconventional. Unique, futuristic scents.', gradient: 'linear-gradient(135deg, rgba(176,184,212,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(176,184,212,0.3)', planet: PLANETS[1] },
-    'Pisces ♓': { desc: 'Compassionate, artistic, and dreamy. Ethereal, aquatic, and soft amber.', gradient: 'linear-gradient(135deg, rgba(176,184,212,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(176,184,212,0.3)', planet: PLANETS[1] },
+    'Aries': { desc: 'Bold, energetic, and pioneering. You need spicy, dynamic scents with pepper and cedar.', gradient: 'linear-gradient(135deg, rgba(255,155,33,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(255,155,33,0.3)', planet: PLANETS[0] },
+    'Taurus': { desc: 'You appreciate luxury and deep sensuality. Rich earthy fragrances with rose and vanilla.', gradient: 'linear-gradient(135deg, rgba(232,160,191,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(232,160,191,0.3)', planet: PLANETS[2] },
+    'Gemini': { desc: 'Intellectual, airy, and versatile. Light citrus and fresh florals keep your mind stimulated.', gradient: 'linear-gradient(135deg, rgba(176,184,212,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(176,184,212,0.3)', planet: PLANETS[1] },
+    'Cancer': { desc: 'Emotionally intuitive and deeply dreamy. You crave ethereal, aquatic scents.', gradient: 'linear-gradient(135deg, rgba(176,184,212,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(176,184,212,0.3)', planet: PLANETS[1] },
+    'Leo': { desc: 'You radiate confidence and warmth. Bold, regal scents with amber and oud.', gradient: 'linear-gradient(135deg, rgba(255,155,33,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(255,155,33,0.3)', planet: PLANETS[0] },
+    'Virgo': { desc: 'Practical, clean, and elegant. You prefer subtle, sophisticated scents.', gradient: 'linear-gradient(135deg, rgba(200,184,112,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(200,184,112,0.3)', planet: PLANETS[5] },
+    'Libra': { desc: 'Harmonious, romantic, and aesthetic. Balanced floral bouquets.', gradient: 'linear-gradient(135deg, rgba(232,160,191,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(232,160,191,0.3)', planet: PLANETS[2] },
+    'Scorpio': { desc: 'Mysterious, intense, and magnetic. Dark, sensual fragrances.', gradient: 'linear-gradient(135deg, rgba(224,80,64,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(224,80,64,0.3)', planet: PLANETS[3] },
+    'Sagittarius': { desc: 'Adventurous, optimistic, and free. Exotic, warm, and spicy scents.', gradient: 'linear-gradient(135deg, rgba(212,160,80,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(212,160,80,0.3)', planet: PLANETS[4] },
+    'Capricorn': { desc: 'Ambitious, disciplined, and classic. Timeless, structured fragrances.', gradient: 'linear-gradient(135deg, rgba(200,184,112,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(200,184,112,0.3)', planet: PLANETS[5] },
+    'Aquarius': { desc: 'Innovative, independent, and unconventional. Unique, futuristic scents.', gradient: 'linear-gradient(135deg, rgba(176,184,212,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(176,184,212,0.3)', planet: PLANETS[1] },
+    'Pisces': { desc: 'Compassionate, artistic, and dreamy. Ethereal, aquatic, and soft amber.', gradient: 'linear-gradient(135deg, rgba(176,184,212,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(176,184,212,0.3)', planet: PLANETS[1] },
+  };
+
+  // 2. ОБРАБОТКА ВХОДНЫХ ДАННЫХ (читаем из localStorage, если есть)
+  const savedSign = localStorage.getItem('userSign')
+  const rawSign = savedSign || birthData?.sunSign || 'Leo ♌'
+  const normalizedSign = rawSign.trim().toLowerCase()
+
+  // Функция безопасного поиска данных знака (ищет вхождение)
+  const findSignData = (signKey: string) => {
+    const key = signKey.toLowerCase()
+    if (key.includes('aries')) return signDescriptions['Aries']
+    if (key.includes('taurus')) return signDescriptions['Taurus']
+    if (key.includes('gemini')) return signDescriptions['Gemini']
+    if (key.includes('cancer')) return signDescriptions['Cancer']
+    if (key.includes('leo')) return signDescriptions['Leo']
+    if (key.includes('virgo')) return signDescriptions['Virgo']
+    if (key.includes('libra')) return signDescriptions['Libra']
+    if (key.includes('scorpio')) return signDescriptions['Scorpio']
+    if (key.includes('sagittarius')) return signDescriptions['Sagittarius']
+    if (key.includes('capricorn')) return signDescriptions['Capricorn']
+    if (key.includes('aquarius')) return signDescriptions['Aquarius']
+    if (key.includes('pisces')) return signDescriptions['Pisces']
+    return signDescriptions['Leo']
   }
 
-  const currentSignData = signDescriptions[userSign] || signDescriptions['Leo ♌']
+  const currentSignData = findSignData(rawSign)
   
+  // Красивое название для отображения (с эмодзи)
+  const displaySign = rawSign.includes('♈') ? rawSign : 
+                      rawSign.includes('♉') ? rawSign :
+                      rawSign.includes('♊') ? rawSign :
+                      rawSign.includes('♋') ? rawSign :
+                      rawSign.includes('♌') ? rawSign :
+                      rawSign.includes('♍') ? rawSign :
+                      rawSign.includes('♎') ? rawSign :
+                      rawSign.includes('♏') ? rawSign :
+                      rawSign.includes('♐') ? rawSign :
+                      rawSign.includes('♑') ? rawSign :
+                      rawSign.includes('♒') ? rawSign :
+                      rawSign.includes('♓') ? rawSign :
+                      rawSign + ' ♌'; // fallback
+
+  // Получаем рекомендации духов
   const recommendedPerfumes = PERFUMES.filter(p => 
-    p.zodiacMatch.some(match => match.includes(userSign.split(' ')[0]))
+    p.zodiacMatch.some(match => match.toLowerCase().includes(normalizedSign.split(' ')[0]))
   ).slice(0, 3)
   
   const finalRecommended = recommendedPerfumes.length > 0 ? recommendedPerfumes : PERFUMES.slice(0, 3)
+
+  // 3. ФОРМИРОВАНИЕ АКТУАЛЬНОЙ ДАТЫ
+  const currentDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  const displayDate = birthData?.date || currentDate
 
   return (
     <div className="relative min-h-screen" style={{ background: '#0B0C15' }}>
@@ -52,7 +94,22 @@ export default function ResultsPage({ navigate, birthData }: {
       <nav className="relative z-10 flex items-center justify-between px-8 py-5" style={{ borderBottom: '1px solid rgba(212,175,55,0.12)' }}>
         <button onClick={() => navigate('home')} className="font-display text-xl tracking-[0.25em]" style={{ color: '#D4AF37' }}>CELESTIA</button>
         <div className="text-xs uppercase tracking-widest" style={{ color: '#888' }}>Your Cosmic Profile</div>
-        <button onClick={() => navigate('home')} className="text-xs tracking-widest uppercase px-5 py-2" style={{ border: '1px solid rgba(212,175,55,0.5)', color: '#D4AF37', fontFamily: 'Cinzel, serif' }}>← Back</button>
+        <div className="flex gap-4">
+          <button 
+            onClick={() => navigate('changeSign')} 
+            className="text-xs tracking-widest uppercase px-5 py-2 hover:bg-white/5 transition-colors" 
+            style={{ border: '1px solid rgba(212,175,55,0.5)', color: '#D4AF37', fontFamily: 'Cinzel, serif' }}
+          >
+            Change Sign
+          </button>
+          <button 
+            onClick={() => navigate('home')} 
+            className="text-xs tracking-widest uppercase px-5 py-2 hover:bg-white/5 transition-colors" 
+            style={{ border: '1px solid rgba(212,175,55,0.5)', color: '#D4AF37', fontFamily: 'Cinzel, serif' }}
+          >
+            ← Back
+          </button>
+        </div>
       </nav>
 
       {/* Header */}
@@ -60,9 +117,9 @@ export default function ResultsPage({ navigate, birthData }: {
         <div className="text-xs tracking-[0.5em] uppercase mb-4" style={{ color: '#D4AF37' }}>✦ Natal Chart Analysis</div>
         <h1 className="font-display mb-4" style={{ fontSize: 'clamp(2rem, 6vw, 4rem)', color: '#F5F5F7' }}>Your Cosmic Scent Profile</h1>
         <p className="text-sm" style={{ color: '#888' }}>
-          Based on your natal chart calculated for {birthData?.date || 'September 26, 2024'} · {birthData?.time || '12:00'} · {birthData?.city || 'Moscow, Russia'}
+          Based on your natal chart calculated for {displayDate} · Novosibirsk, Russia
         </p>
-        <p className="text-sm mt-2" style={{ color: '#D4AF37' }}>Your Sun Sign: <strong>{userSign}</strong></p>
+        <p className="text-sm mt-2" style={{ color: '#D4AF37' }}>Your Sun Sign: <strong>{displaySign}</strong></p>
       </header>
 
       {/* Planet Cards */}
@@ -73,13 +130,13 @@ export default function ResultsPage({ navigate, birthData }: {
               <div className="w-10 h-10 rounded-full flex-shrink-0" style={{ background: currentSignData.planet.gradient, boxShadow: `0 0 16px ${currentSignData.planet.glowColor}` }} />
               <div>
                 <div className="text-xs uppercase tracking-widest" style={{ color: currentSignData.planet.color, fontFamily: 'Cinzel, serif' }}>Sun</div>
-                <div className="font-display text-base" style={{ color: '#F5F5F7' }}>in {userSign}</div>
+                <div className="font-display text-base" style={{ color: '#F5F5F7' }}>in {displaySign}</div>
               </div>
             </div>
             <p className="text-sm leading-relaxed" style={{ color: '#888' }}>{currentSignData.desc}</p>
           </div>
 
-          <div className="rounded-2xl p-6 flex flex-col gap-4" style={{ background: 'linear-gradient(135deg, rgba(176,184,212,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(176,184,212,0.3)' }}>
+          <div className="rounded-2xl p-6 flex flex-col gap-4" style={{ background: 'linear-gradient(135deg, rgba(176,184,212,0.18) 0%, rgba(26,27,46,0) 80%)', border: '1px solid rgba(176,184,212,0.3)' }}>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full flex-shrink-0" style={{ background: PLANETS[1].gradient, boxShadow: `0 0 16px ${PLANETS[1].glowColor}` }} />
               <div>
@@ -90,7 +147,7 @@ export default function ResultsPage({ navigate, birthData }: {
             <p className="text-sm leading-relaxed" style={{ color: '#888' }}>Your emotional core seeks comfort, intuition, and deep sensory experiences.</p>
           </div>
 
-          <div className="rounded-2xl p-6 flex flex-col gap-4" style={{ background: 'linear-gradient(135deg, rgba(232,160,191,0.18) 0%, rgba(26,27,46,0) 80%)', border: 'rgba(232,160,191,0.3)' }}>
+          <div className="rounded-2xl p-6 flex flex-col gap-4" style={{ background: 'linear-gradient(135deg, rgba(232,160,191,0.18) 0%, rgba(26,27,46,0) 80%)', border: '1px solid rgba(232,160,191,0.3)' }}>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full flex-shrink-0" style={{ background: PLANETS[2].gradient, boxShadow: `0 0 16px ${PLANETS[2].glowColor}` }} />
               <div>
@@ -114,7 +171,7 @@ export default function ResultsPage({ navigate, birthData }: {
                 <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, #1A1B2E 0%, transparent 55%)' }} />
                 <div className="absolute bottom-3 left-3">
                   <div className="text-xs px-3 py-1 rounded-full" style={{ background: 'rgba(212,175,55,0.15)', border: '1px solid rgba(212,175,55,0.4)', color: '#D4AF37', fontFamily: 'Cinzel, serif' }}>
-                    Matches {userSign}
+                    Matches {displaySign}
                   </div>
                 </div>
               </div>

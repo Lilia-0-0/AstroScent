@@ -1,32 +1,34 @@
 import type { Perfume, Planet } from './types'
 
-import baccaratImg from './assets/baccarat.webp'
-import chanceImg from './assets/chance.jpg'
-import cocoImg from './assets/coco.webp'
-import grandSoirImg from './assets/grand_soir.webp'
-import laVieImg from './assets/la_vie.webp'
-import monGuerlainImg from './assets/mon_guerlain.webp'
-import oudWoodImg from './assets/oud_wood.webp'
-import tobaccoImg from './assets/tobacco.webp'
-import encreNoireImg from './assets/encre_noire.webp'
-import terreImg from './assets/terre.webp'
-import jadoreImg from './assets/jadore.webp'
-import rose31Img from './assets/rose31.jpg'
-import blackOrchidImg from './assets/black_orchid.jpg'
+// Прямые пути к картинкам в public/assets
+const baccaratImg = '/assets/baccarat.webp'
+const chanceImg = '/assets/chance.jpg'
+const cocoImg = '/assets/coco.webp'
+const grandSoirImg = '/assets/grand_soir.webp'
+const laVieImg = '/assets/la_vie.webp'
+const monGuerlainImg = '/assets/mon_guerlain.webp'
+const oudWoodImg = '/assets/oud_wood.webp'
+const tobaccoImg = '/assets/tobacco.webp'
+const encreNoireImg = '/assets/encre_noire.webp'
+const terreImg = '/assets/terre.webp'
+const jadoreImg = '/assets/jadore.webp'
+const rose31Img = '/assets/rose31.jpg'
+const blackOrchidImg = '/assets/black_orchid.jpg'
 
-import baccarat2 from './assets/baccarat2.webp'; import baccarat3 from './assets/baccarat3.webp'; import baccarat4 from './assets/baccarat4.webp';
-import chance2 from './assets/chance2.webp'; import chance3 from './assets/chance3.webp'; import chance4 from './assets/chance4.webp';
-import coco2 from './assets/coco2.webp'; import coco3 from './assets/coco3.webp'; import coco4 from './assets/coco4.webp';
-import grandSoir2 from './assets/grand_soir2.webp'; import grandSoir3 from './assets/grand_soir3.webp'; import grandSoir4 from './assets/grand_soir4.webp';
-import laVie2 from './assets/la_vie2.avif'; import laVie3 from './assets/la_vie3.webp'; import laVie4 from './assets/la_vie4.jpg'; // Обрати внимание: avif, webp, jpg
-import monGuerlain2 from './assets/mon_guerlain2.webp'; import monGuerlain3 from './assets/mon_guerlain3.jpg'; import monGuerlain4 from './assets/mon_guerlain4.webp';
-import oudWood2 from './assets/oud_wood2.webp'; import oudWood3 from './assets/oud_wood3.webp'; import oudWood4 from './assets/oud_wood4.webp';
-import tobacco2 from './assets/tobacco2.webp'; import tobacco3 from './assets/tobacco3.webp'; import tobacco4 from './assets/tobacco4.webp';
-import encreNoire2 from './assets/encre_noire2.webp'; import encreNoire3 from './assets/encre_noire3.webp'; import encreNoire4 from './assets/encre_noire4.webp';
-import terre2 from './assets/terre2.webp'; import terre3 from './assets/terre3.webp'; import terre4 from './assets/terre4.webp';
-import jadore2 from './assets/jadore2.webp'; import jadore3 from './assets/jadore3.jpg'; import jadore4 from './assets/jadore4.webp';
-import rose31_2 from './assets/rose31_2.webp'; import rose31_3 from './assets/rose31_3.webp'; import rose31_4 from './assets/rose31_4.webp';
-import blackOrchid2 from './assets/black_orchid2.webp'; import blackOrchid3 from './assets/black_orchid3.webp'; import blackOrchid4 from './assets/black_orchid4.webp';
+// Дополнительные картинки для галереи
+const baccarat2 = '/assets/baccarat2.webp'; const baccarat3 = '/assets/baccarat3.webp'; const baccarat4 = '/assets/baccarat4.webp';
+const chance2 = '/assets/chance2.webp'; const chance3 = '/assets/chance3.webp'; const chance4 = '/assets/chance4.webp';
+const coco2 = '/assets/coco2.webp'; const coco3 = '/assets/coco3.webp'; const coco4 = '/assets/coco4.webp';
+const grandSoir2 = '/assets/grand_soir2.webp'; const grandSoir3 = '/assets/grand_soir3.webp'; const grandSoir4 = '/assets/grand_soir4.webp';
+const laVie2 = '/assets/la_vie2.avif'; const laVie3 = '/assets/la_vie3.webp'; const laVie4 = '/assets/la_vie4.jpg';
+const monGuerlain2 = '/assets/mon_guerlain2.webp'; const monGuerlain3 = '/assets/mon_guerlain3.jpg'; const monGuerlain4 = '/assets/mon_guerlain4.webp';
+const oudWood2 = '/assets/oud_wood2.webp'; const oudWood3 = '/assets/oud_wood3.webp'; const oudWood4 = '/assets/oud_wood4.webp';
+const tobacco2 = '/assets/tobacco2.webp'; const tobacco3 = '/assets/tobacco3.webp'; const tobacco4 = '/assets/tobacco4.webp';
+const encreNoire2 = '/assets/encre_noire2.webp'; const encreNoire3 = '/assets/encre_noire3.webp'; const encreNoire4 = '/assets/encre_noire4.webp';
+const terre2 = '/assets/terre2.webp'; const terre3 = '/assets/terre3.webp'; const terre4 = '/assets/terre4.webp';
+const jadore2 = '/assets/jadore2.webp'; const jadore3 = '/assets/jadore3.jpg'; const jadore4 = '/assets/jadore4.webp';
+const rose31_2 = '/assets/rose31_2.webp'; const rose31_3 = '/assets/rose31_3.webp'; const rose31_4 = '/assets/rose31_4.webp';
+const blackOrchid2 = '/assets/black_orchid2.webp'; const blackOrchid3 = '/assets/black_orchid3.webp'; const blackOrchid4 = '/assets/black_orchid4.webp';
 
 
 export const PLANETS: Planet[] = [

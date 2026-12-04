@@ -92,6 +92,55 @@ export default function ProductPage({
   const related = PERFUMES.filter((p) => p.id !== perfume.id).slice(0, 4)
   const [activeThumb, setActiveThumb] = useState(0)
 
+ // Вставь этот код вместо старых функций addToCart и addToFavorites в Product.tsx
+
+const addToCart = async () => {
+  const userId = localStorage.getItem('userId')
+  if (!userId) return alert('Пожалуйста, войдите в аккаунт')
+  
+  try {
+    const res = await fetch('/api/cart', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userId, perfumeId: perfume.id }),
+    })
+    
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}))
+      throw new Error(errData.error || 'Ошибка сервера')
+    }
+    
+    alert('Добавлено в корзину!')
+  } catch (err: any) {
+    console.error('Ошибка добавления в корзину:', err)
+    alert(`Не удалось добавить: ${err.message}`)
+  }
+}
+
+const addToFavorites = async () => {
+  const userId = localStorage.getItem('userId')
+  if (!userId) return alert('Пожалуйста, войдите в аккаунт')
+  
+  try {
+    const res = await fetch('/api/favorites', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userId, perfumeId: perfume.id }),
+    })
+    
+    // Проверяем, успешен ли запрос
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}))
+      throw new Error(errData.error || 'Ошибка сервера')
+    }
+    
+    alert('Добавлено в избранное!')
+  } catch (err: any) {
+    console.error('Ошибка добавления:', err)
+    alert(`Не удалось добавить: ${err.message}`)
+  }
+}
+
   return (
     <div className="relative min-h-screen" style={{ background: '#0B0C15' }}>
       <StarField />
@@ -311,7 +360,7 @@ export default function ProductPage({
             <button
               className="w-full py-4 font-display text-xs tracking-widest uppercase font-semibold transition-all hover:opacity-90"
               style={{ background: '#D4AF37', color: '#0B0C15' }}
-              onClick={() => alert('Sample added to cart!')}
+              onClick={addToCart}
             >
               Buy Sample 2ml — {perfume.samplePrice.toLocaleString('ru-RU')} ₽
             </button>
@@ -321,10 +370,29 @@ export default function ProductPage({
                 border: '1px solid rgba(212,175,55,0.5)',
                 color: '#D4AF37',
               }}
-              onClick={() => alert('Full size added to cart!')}
+              onClick={addToCart}
             >
               Buy Full Size {perfume.size.split(' ')[0]}
             </button>
+
+            {/* НОВЫЕ КНОПКИ */}
+            <button
+              onClick={addToCart}
+              className="w-full py-3 text-xs tracking-widest uppercase mt-2"
+              style={{ border: '1px solid #D4AF37', color: '#D4AF37' }}
+            >
+              🛒 Add to cart
+            </button>
+
+            <button
+              onClick={addToFavorites}
+              className="w-full py-3 text-xs tracking-widest uppercase mt-2"
+              style={{ border: '1px solid #E8A0BF', color: '#E8A0BF' }}
+            >
+              ❤️ Add to favorites
+            </button>
+            {/* КОНЕЦ НОВЫХ КНОПОК */}
+
             <div className="text-xs text-center" style={{ color: '#888' }}>
               Free shipping on orders over 5 000 ₽
             </div>

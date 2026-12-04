@@ -1,5 +1,4 @@
-export type Page = 'home' | 'planet' | 'product' | 'results' | 'form' | 'allPlanets' | 'about' | 'contact'
-
+export type Page = 'home' | 'planet' | 'product' | 'results' | 'form' | 'allPlanets' | 'about' | 'contact' | 'login' | 'cart' | 'favorites' | 'changeSign'
 export interface NavState {
   page: Page
   planet?: string

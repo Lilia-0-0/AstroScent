@@ -14,14 +14,19 @@ export default function Home({ navigate }: { navigate: NavigateFn }) {
         className="relative z-10 flex items-center justify-between px-8 py-5"
         style={{ borderBottom: '1px solid rgba(212,175,55,0.12)' }}
       >
-        <button
-          onClick={() => navigate('home')}
-          className="font-display text-xl tracking-[0.25em] transition-opacity hover:opacity-80"
-          style={{ color: '#D4AF37' }}
-        >
-          CELESTIA
-        </button>
-        <div className="hidden md:flex gap-8 text-sm" style={{ color: '#888' }}>
+        {/* ЛЕВЫЙ БЛОК: Логотип */}
+        <div className="flex-1 flex justify-start">
+          <button
+            onClick={() => navigate('home')}
+            className="font-display text-xl tracking-[0.25em] transition-opacity hover:opacity-80"
+            style={{ color: '#D4AF37' }}
+          >
+            CELESTIA
+          </button>
+        </div>
+
+        {/* ЦЕНТРАЛЬНЫЙ БЛОК: Планеты (по центру) */}
+        <div className="hidden md:flex gap-8 text-sm justify-center flex-1" style={{ color: '#888' }}>
           {PLANETS.slice(0, 4).map(p => (
             <button
               key={p.id}
@@ -35,17 +40,30 @@ export default function Home({ navigate }: { navigate: NavigateFn }) {
             </button>
           ))}
         </div>
-        <button
-          onClick={() => navigate('results')}
-          className="text-xs tracking-widest uppercase px-5 py-2 transition-all hover:opacity-90"
-          style={{
-            border: '1px solid rgba(212,175,55,0.5)',
-            color: '#D4AF37',
-            fontFamily: 'Cinzel, serif',
-          }}
-        >
-          My Chart
-        </button>
+
+        {/* ПРАВЫЙ БЛОК: Кнопки действий */}
+        <div className="flex-1 flex justify-end items-center gap-4">
+          <button onClick={() => navigate('login')} className="text-xs tracking-widest uppercase" style={{ color: '#D4AF37' }}>
+            Log in
+          </button>
+          <button onClick={() => navigate('cart')} className="text-xs tracking-widest uppercase" style={{ color: '#D4AF37' }}>
+            Basket
+          </button>
+          <button onClick={() => navigate('favorites')} className="text-xs tracking-widest uppercase" style={{ color: '#E8A0BF' }}>
+            Favorites
+          </button>
+          <button
+            onClick={() => navigate('results')}
+            className="text-xs tracking-widest uppercase px-5 py-2 transition-all hover:opacity-90"
+            style={{
+              border: '1px solid rgba(212,175,55,0.5)',
+              color: '#D4AF37',
+              fontFamily: 'Cinzel, serif',
+            }}
+          >
+            My Chart
+          </button>
+        </div>
       </nav>
 
       {/* Hero */}
@@ -217,15 +235,15 @@ export default function Home({ navigate }: { navigate: NavigateFn }) {
 
       {/* Footer */}
       <footer className="relative z-10 text-center py-10 px-8" style={{ borderTop: '1px solid rgba(212,175,55,0.12)' }}>
-  <div className="font-display text-sm tracking-[0.3em] mb-5" style={{ color: '#D4AF37' }}>CELESTIA</div>
-  <div className="flex justify-center gap-8 text-xs" style={{ color: '#888' }}>
-    <button className="uppercase tracking-widest" onClick={() => navigate('home')} style={{ color: '#888' }} onMouseEnter={(e) => (e.currentTarget.style.color = '#F5F5F7')} onMouseLeave={(e) => (e.currentTarget.style.color = '#888')}>Home</button>
-    <button className="uppercase tracking-widest" onClick={() => navigate('allPlanets')} style={{ color: '#888' }} onMouseEnter={(e) => (e.currentTarget.style.color = '#F5F5F7')} onMouseLeave={(e) => (e.currentTarget.style.color = '#888')}>All Planets</button>
-    <button className="uppercase tracking-widest" onClick={() => navigate('about')} style={{ color: '#888' }} onMouseEnter={(e) => (e.currentTarget.style.color = '#F5F5F7')} onMouseLeave={(e) => (e.currentTarget.style.color = '#888')}>About</button>
-    <button className="uppercase tracking-widest" onClick={() => navigate('contact')} style={{ color: '#888' }} onMouseEnter={(e) => (e.currentTarget.style.color = '#F5F5F7')} onMouseLeave={(e) => (e.currentTarget.style.color = '#888')}>Contact</button>
-  </div>
-  <div className="text-xs mt-4" style={{ color: 'rgba(136,136,136,0.35)' }}>© 2026 Celestia. The stars guide, you decide.</div>
-</footer>
+        <div className="font-display text-sm tracking-[0.3em] mb-5" style={{ color: '#D4AF37' }}>CELESTIA</div>
+        <div className="flex justify-center gap-8 text-xs" style={{ color: '#888' }}>
+          <button className="uppercase tracking-widest" onClick={() => navigate('home')} style={{ color: '#888' }} onMouseEnter={(e) => (e.currentTarget.style.color = '#F5F5F7')} onMouseLeave={(e) => (e.currentTarget.style.color = '#888')}>Home</button>
+          <button className="uppercase tracking-widest" onClick={() => navigate('allPlanets')} style={{ color: '#888' }} onMouseEnter={(e) => (e.currentTarget.style.color = '#F5F5F7')} onMouseLeave={(e) => (e.currentTarget.style.color = '#888')}>All Planets</button>
+          <button className="uppercase tracking-widest" onClick={() => navigate('about')} style={{ color: '#888' }} onMouseEnter={(e) => (e.currentTarget.style.color = '#F5F5F7')} onMouseLeave={(e) => (e.currentTarget.style.color = '#888')}>About</button>
+          <button className="uppercase tracking-widest" onClick={() => navigate('contact')} style={{ color: '#888' }} onMouseEnter={(e) => (e.currentTarget.style.color = '#F5F5F7')} onMouseLeave={(e) => (e.currentTarget.style.color = '#888')}>Contact</button>
+        </div>
+        <div className="text-xs mt-4" style={{ color: 'rgba(136,136,136,0.35)' }}>© 2026 Celestia. The stars guide, you decide.</div>
+      </footer>
     </div>
   )
 }
